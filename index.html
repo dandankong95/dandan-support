@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자취·생활 지원금 체크기 & 꿀템 계산기 | 단단콩</title>
+<meta name="description" content="나이·거주형태·소득만 넣으면 내가 받을 수 있는 청년·자취 지원금 후보가 바로 나와요. 생필품 단가 비교, 새는 고정비 찾기, 꿀템 본전 계산까지 한 페이지에서. 무료·회원가입 없음.">
+<meta name="keywords" content="청년 지원금,자취 지원금,청년월세,청년도약계좌,청년내일저축계좌,국민취업지원제도,주거급여,문화누리카드,생필품 단가 비교,고정비 절약,꿀템 계산기">
+<meta name="author" content="단단콩">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dandankong95.github.io/dandan-support/">
+
+<!-- 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="단단콩의 자취 지원금 체크기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내가 받을 수 있는 지원금, 1분이면 다 나와요">
+<meta property="og:description" content="나이·거주형태·소득만 넣으면 지원금 후보가 쫙. 생필품 단가 비교랑 새는 고정비 계산까지 한 번에.">
+<meta property="og:url" content="https://dandankong95.github.io/dandan-support/">
+<meta property="og:image" content="https://dandankong95.github.io/dandan-support/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="자취·생활 지원금 체크기 & 꿀템 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내가 받을 수 있는 지원금, 1분이면 다 나와요">
+<meta name="twitter:description" content="자취·생활 지원금 체크기 — 조건 몇 개만 넣으면 끝. 무료.">
+<meta name="twitter:image" content="https://dandankong95.github.io/dandan-support/og.png">
+
+<meta name="theme-color" content="#FBF6EE">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="지원금 체크기">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+
+<!-- 애드센스 승인 후 주석을 풀고 ca-pub-번호를 넣으면 됩니다
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "자취·생활 지원금 체크기 & 꿀템 계산기",
+  "url": "https://dandankong95.github.io/dandan-support/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "나이·거주형태·소득으로 청년·자취 지원금 후보를 추려 주고, 생필품 단가·고정비·꿀템 본전을 계산하는 무료 미니 웹툴",
+  "author": { "@type": "Person", "name": "단단콩" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+
+<style>
+:root{
+  --cream:#FBF6EE;
+  --paper:#FFFFFF;
+  --mint-1:#EAF7F1;
+  --mint:#5FBE9E;
+  --mint-d:#339072;
+  --lav-1:#F3EDFF;
+  --lav:#8B6FE8;
+  --plum:#463B5C;
+  --ink:#4B3D57;
+  --ink-2:#6E6080;
+  --sub:#968AA6;
+  --faint:#BFB4CC;
+  --peach:#FFC4A8;
+  --peach-d:#E98B62;
+  --gold:#E9C27C;
+  --rose:#F5A9B8;
+  --line:rgba(70,59,92,.10);
+  --line-2:rgba(70,59,92,.18);
+  --shadow:0 10px 30px rgba(70,59,92,.08);
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Gowun Dodum',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:15px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:40px;
+}
+.serif{font-family:'Gowun Batang',serif}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+
+/* ── 상단 ── */
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 6px}
+.brand{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);letter-spacing:.02em}
+.brand b{color:var(--plum);font-weight:400}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);display:inline-block}
+
+/* ── 히어로 ── */
+.hero{
+  margin-top:10px;padding:26px 22px 24px;border-radius:26px;
+  background:linear-gradient(160deg,#F4FBF7 0%,#FDF7F0 55%,#F6F0FF 100%);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,196,168,.55),rgba(255,196,168,0) 70%);
+}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--mint-d);margin:0 0 8px}
+.hero h1{font-family:'Gowun Batang',serif;font-weight:700;font-size:26px;line-height:1.35;margin:0 0 10px;color:var(--plum);letter-spacing:-.01em}
+.hero p{margin:0;font-size:14px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{font-size:12px;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+.chip b{color:var(--mint-d);font-weight:400}
+
+/* ── 탭 ── */
+.tabs{display:flex;gap:6px;margin:18px 0 14px;background:#fff;border:1px solid var(--line);padding:5px;border-radius:999px;box-shadow:var(--shadow)}
+.tab{flex:1;border:0;background:transparent;padding:11px 8px;border-radius:999px;font-family:inherit;font-size:14px;color:var(--sub);cursor:pointer;transition:.18s}
+.tab[aria-selected="true"]{background:var(--plum);color:#fff;box-shadow:0 4px 14px rgba(70,59,92,.22)}
+
+/* ── 카드 ── */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h2{font-family:'Gowun Batang',serif;font-size:18px;margin:0 0 4px;color:var(--plum);font-weight:700}
+.card .lead{margin:0 0 18px;font-size:13px;color:var(--sub)}
+
+/* ── 폼 ── */
+.f{margin-bottom:18px}
+.f:last-of-type{margin-bottom:8px}
+.f label{display:block;font-size:13.5px;color:var(--ink);margin-bottom:8px}
+.f label small{color:var(--faint);font-size:12px;margin-left:4px}
+.inline{display:flex;align-items:center;gap:8px}
+.inp{
+  width:100%;border:1px solid var(--line-2);background:#FFFDFA;border-radius:12px;
+  padding:12px 14px;font-family:inherit;font-size:15px;color:var(--plum);outline:none;
+  transition:.16s;
+}
+.inp:focus{border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(95,190,158,.14)}
+.inp::placeholder{color:var(--faint)}
+.unit{font-size:13px;color:var(--sub);white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg button{
+  border:1px solid var(--line-2);background:#FFFDFA;color:var(--ink-2);
+  padding:9px 13px;border-radius:11px;font-family:inherit;font-size:13.5px;cursor:pointer;transition:.16s;
+}
+.seg button:hover{border-color:var(--mint)}
+.seg button[aria-pressed="true"]{background:var(--mint-1);border-color:var(--mint);color:var(--mint-d);font-weight:400}
+.quick{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.quick button{border:0;background:var(--lav-1);color:var(--lav);font-family:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer}
+.hint{font-size:12px;color:var(--faint);margin-top:6px;line-height:1.5}
+
+/* ── 버튼 ── */
+.btn{
+  display:block;width:100%;border:0;border-radius:14px;padding:15px;font-family:inherit;
+  font-size:15.5px;cursor:pointer;transition:.18s;text-align:center;text-decoration:none;
+}
+.btn.primary{background:var(--plum);color:#fff;box-shadow:0 8px 22px rgba(70,59,92,.22)}
+.btn.primary:active{transform:translateY(1px)}
+.btn.mint{background:var(--mint);color:#fff;box-shadow:0 8px 22px rgba(95,190,158,.3)}
+.btn.ghost{background:#fff;border:1px solid var(--line-2);color:var(--ink-2)}
+.btn-row{display:flex;gap:8px;margin-top:14px}
+.btn-row .btn{font-size:14px;padding:12px}
+
+/* ── 결과 ── */
+.hidden{display:none !important}
+.summary{
+  background:linear-gradient(150deg,#F1FAF5,#FBF6EE);
+  border:1px solid rgba(95,190,158,.28);border-radius:var(--r);padding:18px 18px 16px;margin-bottom:14px;
+}
+.summary h3{font-family:'Gowun Batang',serif;margin:0 0 4px;font-size:19px;color:var(--plum)}
+.summary p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.summary .big{font-family:'Gowun Batang',serif;font-size:34px;color:var(--mint-d);line-height:1.1}
+.summary .big small{font-size:14px;color:var(--ink-2);font-family:'Gowun Dodum',sans-serif}
+
+.fund{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin-bottom:10px;position:relative;overflow:hidden}
+.fund:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--mint)}
+.fund.check:before{background:var(--gold)}
+.fund .head{display:flex;align-items:flex-start;gap:10px}
+.fund .ico{font-size:20px;line-height:1.2}
+.fund .name{font-family:'Gowun Batang',serif;font-size:16.5px;color:var(--plum);font-weight:700;margin:0}
+.fund .org{font-size:11.5px;color:var(--faint);margin:1px 0 0}
+.badge{margin-left:auto;font-size:11px;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.badge.high{background:var(--mint-1);color:var(--mint-d);border:1px solid rgba(95,190,158,.35)}
+.badge.check{background:#FDF4E4;color:#B98A2E;border:1px solid rgba(233,194,124,.5)}
+.fund ul{list-style:none;margin:12px 0 0;padding:0}
+.fund li{display:flex;gap:8px;font-size:13.5px;color:var(--ink-2);margin-bottom:5px}
+.fund li span:first-child{color:var(--faint);min-width:44px}
+.fund .why{margin:10px 0 0;font-size:13px;color:var(--ink-2);background:#FCFAF6;border-radius:10px;padding:10px 12px}
+.fund .acts{display:flex;align-items:center;gap:10px;margin-top:12px}
+.fund .acts a{
+  flex:1;text-align:center;font-size:13px;padding:10px;border-radius:11px;text-decoration:none;
+  background:var(--lav-1);color:var(--lav);border:1px solid rgba(139,111,232,.2);
+}
+.fund .tick{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);white-space:nowrap}
+.fund .tick input{width:16px;height:16px;accent-color:var(--mint)}
+.more{width:100%;border:1px dashed var(--line-2);background:transparent;color:var(--sub);font-family:inherit;font-size:13px;padding:12px;border-radius:14px;cursor:pointer;margin-top:4px}
+.nores li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--sub);display:flex;gap:8px}
+.nores li:last-child{border:0}
+
+/* ── 계산기 ── */
+.calc-block{border-top:1px dashed var(--line-2);padding-top:18px;margin-top:18px}
+.calc-block:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.calc-block h3{font-family:'Gowun Batang',serif;font-size:16px;margin:0 0 2px;color:var(--plum)}
+.calc-block .sub{font-size:12.5px;color:var(--faint);margin:0 0 14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1.4fr .9fr .9fr;gap:8px}
+.item-row{display:grid;grid-template-columns:1.3fr .8fr .8fr .8fr;gap:6px;margin-bottom:6px;align-items:center}
+.item-row.select-row{grid-template-columns:1.3fr .8fr .8fr}
+.item-row .inp{padding:10px 11px;font-size:14px;border-radius:10px}
+.prod{margin-bottom:10px}
+.prod-line{display:grid;grid-template-columns:1.15fr .95fr .8fr;gap:6px;margin-top:6px}
+.prod-lab{display:grid;grid-template-columns:1.15fr .95fr .8fr;gap:6px;font-size:11px;color:var(--faint);margin-top:8px}
+.prod-line .inp{padding:10px 11px;font-size:14px;border-radius:10px}
+.mini-label{font-size:11px;color:var(--faint);margin-bottom:4px}
+.result-box{background:#FCFAF6;border-radius:14px;padding:14px 16px;margin-top:12px}
+.result-box .line{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;color:var(--ink-2)}
+.result-box .line b{font-weight:400;color:var(--plum)}
+.result-box .line.total{border-top:1px dashed var(--line-2);margin-top:6px;padding-top:10px;font-size:15px}
+.result-box .line.total b{color:var(--mint-d);font-size:17px}
+.verdict{margin-top:10px;font-size:13.5px;color:var(--mint-d);background:var(--mint-1);border-radius:10px;padding:10px 12px}
+.verdict.warn{color:#B98A2E;background:#FDF4E4}
+.verdict b{font-weight:400}
+.switch{display:flex;gap:6px;margin-bottom:12px;background:#F7F3EC;padding:4px;border-radius:12px}
+.switch button{flex:1;border:0;background:transparent;padding:8px;border-radius:9px;font-family:inherit;font-size:13px;color:var(--sub);cursor:pointer}
+.switch button[aria-pressed="true"]{background:#fff;color:var(--plum);box-shadow:0 2px 8px rgba(70,59,92,.08)}
+
+/* ── 추천 ── */
+.reco-wrap{margin-top:20px}
+.reco-wrap h2{font-family:'Gowun Batang',serif;font-size:17px;color:var(--plum);margin:0 0 10px;padding-left:4px}
+.reco{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:8px;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(70,59,92,.05)}
+.reco .ico{font-size:20px;align-self:flex-start;margin-top:2px}
+.reco .txt{flex:1;min-width:0}
+.reco .tag{display:block;font-size:11px;color:var(--mint-d);letter-spacing:.03em}
+.reco .t{display:block;font-size:14px;color:var(--plum);margin:1px 0}
+.reco .d{display:block;font-size:12px;color:var(--faint)}
+.reco .arrow{color:var(--faint);font-size:15px}
+
+.disc{font-size:11.5px;color:var(--faint);line-height:1.7;margin:22px 4px 0}
+.foot{font-size:11.5px;color:var(--faint);text-align:center;margin:18px 0 0}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:rgba(70,59,92,.94);color:#fff;font-size:13px;padding:11px 18px;border-radius:999px;
+  transition:.25s;z-index:50;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:560px){
+  .hero h1{font-size:29px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><span class="dot"></span> 단단콩의 <b>자취 살림 도구</b></div>
+    <div class="brand">2026.12</div>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">자취 · 생활 지원금</p>
+    <h1>내가 받을 수 있는<br>지원금, 1분이면 나와요</h1>
+    <p>나이랑 사는 형태, 한 달 소득만 넣으면 돼요. 조건이 맞는 지원금 후보를 줄 세워 드리고, 공식 신청 페이지까지 바로 연결해 드려요.</p>
+    <div class="chips">
+      <span class="chip">지원금 <b>9종</b></span>
+      <span class="chip"><b>1분</b> 체크</span>
+      <span class="chip">회원가입 <b>없음</b></span>
+      <span class="chip">입력값은 <b>내 폰에만</b></span>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="메뉴">
+    <button class="tab" role="tab" id="tab-fund" aria-selected="true" aria-controls="panel-fund">지원금 체크기</button>
+    <button class="tab" role="tab" id="tab-calc" aria-selected="false" aria-controls="panel-calc">꿀템 계산기</button>
+  </div>
+
+  <!-- ══════════ 지원금 체크기 ══════════ -->
+  <section id="panel-fund" role="tabpanel" aria-labelledby="tab-fund">
+
+    <div class="card" id="formCard">
+      <h2>내 조건 넣기</h2>
+      <p class="lead">정확할수록 후보가 정확해져요. 모르는 항목은 대충 넣어도 괜찮아요.</p>
+
+      <div class="f">
+        <label for="age">만 나이</label>
+        <div class="inline">
+          <input class="inp" id="age" type="number" inputmode="numeric" placeholder="예) 27" min="14" max="70">
+          <span class="unit">세</span>
+        </div>
+        <div class="quick" id="ageQuick"></div>
+      </div>
+
+      <div class="f">
+        <label>지금 사는 집</label>
+        <div class="seg" data-group="housing">
+          <button type="button" data-v="월세">월세</button>
+          <button type="button" data-v="반전세">반전세</button>
+          <button type="button" data-v="전세">전세</button>
+          <button type="button" data-v="자가">자가</button>
+          <button type="button" data-v="부모님 집">부모님 집</button>
+        </div>
+      </div>
+
+      <div class="f" id="rentWrap">
+        <label for="rent">한 달 월세 <small>관리비 빼고</small></label>
+        <div class="row2">
+          <div class="inline"><input class="inp" id="rent" type="number" inputmode="numeric" placeholder="예) 45" min="0"><span class="unit">만원</span></div>
+          <div class="inline"><input class="inp" id="deposit" type="number" inputmode="numeric" placeholder="보증금 1,000" min="0"><span class="unit">만원</span></div>
+        </div>
+        <p class="hint">보증금은 왼쪽이 월세, 오른쪽이 보증금이에요.</p>
+      </div>
+
+      <div class="f">
+        <label for="income">한 달 소득 <small>세전, 나 혼자 기준</small></label>
+        <div class="inline">
+          <input class="inp" id="income" type="number" inputmode="numeric" placeholder="예) 180 (없으면 0)" min="0">
+          <span class="unit">만원</span>
+        </div>
+        <p class="hint">알바·부업 포함 월평균이에요. 소득이 없으면 0을 넣어 주세요.</p>
+      </div>
+
+      <div class="f">
+        <label>함께 사는 사람</label>
+        <div class="seg" data-group="household">
+          <button type="button" data-v="1">혼자 (1인)</button>
+          <button type="button" data-v="2">둘 (부부·룸메)</button>
+          <button type="button" data-v="3">셋 이상</button>
+        </div>
+      </div>
+
+      <div class="f">
+        <label>지금 하는 일</label>
+        <div class="seg" data-group="status">
+          <button type="button" data-v="직장인">직장인</button>
+          <button type="button" data-v="프리랜서">프리랜서·N잡</button>
+          <button type="button" data-v="구직">구직·준비 중</button>
+          <button type="button" data-v="학생">학생</button>
+        </div>
+      </div>
+
+      <div class="f">
+        <label>수급자·차상위 해당</label>
+        <div class="seg" data-group="benefit">
+          <button type="button" data-v="none">해당 없음</button>
+          <button type="button" data-v="basic">기초생활수급자</button>
+          <button type="button" data-v="near">차상위</button>
+        </div>
+      </div>
+
+      <button class="btn primary" id="go" style="margin-top:8px">내 지원금 찾기 →</button>
+      <p class="hint" style="text-align:center;margin-top:10px">입력한 내용은 이 브라우저에만 저장돼요. 서버로 보내지 않아요.</p>
+    </div>
+
+    <!-- 결과 -->
+    <div id="result" class="hidden">
+      <div class="summary" id="summary"></div>
+      <div id="fundList"></div>
+      <button class="more hidden" id="showNo"></button>
+      <div class="btn-row">
+        <button class="btn ghost" id="copyRes">결과 복사</button>
+        <button class="btn ghost" id="again">조건 다시 넣기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 꿀템 계산기 ══════════ -->
+  <section id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" class="hidden">
+
+    <div class="card">
+      <h2>꿀템 계산기</h2>
+      <p class="lead">사기 전에 3초만 계산해 보면 안 아까운 돈이 보여요.</p>
+
+      <!-- 단가 비교 -->
+      <div class="calc-block">
+        <h3>① 생필품 단가 비교</h3>
+        <p class="sub">용량이 다르면 가격만 보면 손해예요. 100g·100ml당으로 바꿔 비교해요.</p>
+        <div class="mini-label">상품 A</div>
+        <div class="prod">
+          <input class="inp" id="aName" placeholder="예) 3겹 화장지 30롤">
+          <div class="prod-lab"><span>가격(원)</span><span>용량</span><span>단위</span></div>
+          <div class="prod-line">
+            <input class="inp" id="aPrice" type="number" inputmode="numeric" placeholder="가격(원)">
+            <input class="inp" id="aSize" type="number" inputmode="numeric" placeholder="용량">
+            <select class="inp" id="aUnit"><option value="g">g</option><option value="ml">ml</option><option value="매">매</option><option value="개">개</option></select>
+          </div>
+        </div>
+        <div class="mini-label">상품 B</div>
+        <div class="prod">
+          <input class="inp" id="bName" placeholder="예) 3겹 화장지 대용량 40롤">
+          <div class="prod-lab"><span>가격(원)</span><span>용량</span><span>단위</span></div>
+          <div class="prod-line">
+            <input class="inp" id="bPrice" type="number" inputmode="numeric" placeholder="가격(원)">
+            <input class="inp" id="bSize" type="number" inputmode="numeric" placeholder="용량">
+            <select class="inp" id="bUnit"><option value="g">g</option><option value="ml">ml</option><option value="매">매</option><option value="개">개</option></select>
+          </div>
+        </div>
+        <div class="result-box" id="unitResult">
+          <div class="line"><span>A 100단위당</span><b>-</b></div>
+          <div class="line"><span>B 100단위당</span><b>-</b></div>
+          <div class="verdict">가격과 용량을 넣으면 더 싼 쪽을 알려 드려요.</div>
+        </div>
+      </div>
+
+      <!-- 새는 돈 -->
+      <div class="calc-block">
+        <h3>② 새는 고정비 찾기</h3>
+        <p class="sub">한 달에 조용히 나가는 돈. 1년치로 보면 생각보다 커요.</p>
+        <div class="row2">
+          <div><div class="mini-label">구독 (넷플·음악·앱)</div><input class="inp" id="sSub" type="number" inputmode="numeric" placeholder="0 원"></div>
+          <div><div class="mini-label">배달·외식</div><input class="inp" id="sDeliver" type="number" inputmode="numeric" placeholder="0 원"></div>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <div><div class="mini-label">커피·간식</div><input class="inp" id="sCafe" type="number" inputmode="numeric" placeholder="0 원"></div>
+          <div><div class="mini-label">택시·기타</div><input class="inp" id="sEtc" type="number" inputmode="numeric" placeholder="0 원"></div>
+        </div>
+        <div class="result-box" id="leakResult">
+          <div class="line"><span>한 달</span><b>-</b></div>
+          <div class="line total"><span>1년이면</span><b>-</b></div>
+          <div class="verdict">네 칸을 채우면 1년에 새는 돈이 나와요.</div>
+        </div>
+      </div>
+
+      <!-- 꿀템 본전 -->
+      <div class="calc-block">
+        <h3>③ 꿀템 살까 말까</h3>
+        <p class="sub">비싼 살림템, 내가 얼마나 쓰면 본전일까요?</p>
+        <div class="row3">
+          <div><div class="mini-label">가격</div><input class="inp" id="hPrice" type="number" inputmode="numeric" placeholder="원"></div>
+          <div><div class="mini-label">주 사용 횟수</div><input class="inp" id="hUse" type="number" inputmode="numeric" placeholder="7"></div>
+          <div><div class="mini-label">쓸 개월</div><input class="inp" id="hMonth" type="number" inputmode="numeric" placeholder="12"></div>
+        </div>
+        <div class="result-box" id="honeyResult">
+          <div class="line"><span>한 번 쓸 때</span><b>-</b></div>
+          <div class="line"><span>커피 한 잔이면</span><b>-</b></div>
+          <div class="verdict">세 칸을 채우면 1회 사용 비용이 나와요.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reco-wrap">
+      <h2>이 돈, 기록해 두면 더 모여요</h2>
+      <a class="reco" href="https://www.latpeed.com/products/WmxTd" target="_blank" rel="noopener noreferrer">
+        <span class="ico">📒</span>
+        <span class="txt">
+          <span class="tag">2027 가계부 · 래피드</span>
+          <span class="t">2027 만년형 가계부 플래너 7종 풀세트</span>
+          <span class="d">습관·예산·지출·무지출 챌린지까지 · 표지 포함 7페이지 · 5,000원</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="reco" href="https://www.latpeed.com/products/dc31H" target="_blank" rel="noopener noreferrer">
+        <span class="ico">🗂️</span>
+        <span class="txt">
+          <span class="tag">N잡·체험단 · 래피드</span>
+          <span class="t">2027 N잡러 수익화 노션 대시보드 세팅키트</span>
+          <span class="d">수입·마감·정산을 한 화면에 · 8,900원</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="reco" href="https://marpple.shop/kr/dandankong_shop" target="_blank" rel="noopener noreferrer">
+        <span class="ico">🍀</span>
+        <span class="txt">
+          <span class="tag">살림 굿즈 · 마플샵</span>
+          <span class="t">단단콩의취향공방</span>
+          <span class="d">자취방에 하나씩 두기 좋은 폰케이스·소품</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="reco" href="https://dandankong.tistory.com" target="_blank" rel="noopener noreferrer">
+        <span class="ico">💸</span>
+        <span class="txt">
+          <span class="tag">생활경제 · 티스토리</span>
+          <span class="t">단단콩의 머니노트</span>
+          <span class="d">지원금·청약·생활비 아끼는 정보 모음</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <p class="disc">
+      이 페이지에는 단단콩의 제휴·판매 링크가 포함되어 있어요. 링크를 통해 구매해도 가격은 똑같아요.<br>
+      계산 결과는 참고용이에요. 지원금은 해마다 조건·금액·신청 기간이 바뀌니 꼭 공식 공고를 확인해 주세요.
+    </p>
+    <p class="foot">© 2026 단단콩 · 자취 살림 도구</p>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ─────────── 중위소득 (2025년 기준, 월/원) ─────────── */
+  var MEDIAN = {1:2392013, 2:3932707, 3:5025353, 4:6097473, 5:7108192, 6:8096790};
+  function medianOf(n){
+    n = Math.min(Math.max(parseInt(n||1,10),1),6);
+    return MEDIAN[n];
+  }
+  function won(n){
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+
+  /* ─────────── 상태 ─────────── */
+  var state = {
+    age:null, housing:null, rent:null, deposit:null,
+    income:null, household:'1', status:null, benefit:'none'
+  };
+  var STORE = 'dandan-support-v1';
+  var TICKS = 'dandan-support-ticks';
+
+  function load(){
+    try{
+      var s = JSON.parse(localStorage.getItem(STORE)||'null');
+      if(s && typeof s === 'object'){ state = Object.assign(state, s); }
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){}
+  }
+  function getTicks(){
+    try{ return JSON.parse(localStorage.getItem(TICKS)||'{}'); }catch(e){ return {}; }
+  }
+  function setTick(id, on){
+    var t = getTicks(); t[id] = !!on;
+    try{ localStorage.setItem(TICKS, JSON.stringify(t)); }catch(e){}
+  }
+
+  /* ─────────── 폼 ─────────── */
+  var $ = function(id){ return document.getElementById(id); };
+
+  // 나이 퀵칩
+  [24,27,30,33].forEach(function(a){
+    var b = document.createElement('button');
+    b.type='button'; b.textContent = '만 '+a+'세';
+    b.onclick = function(){ $('age').value = a; state.age = a; save(); };
+    $('ageQuick').appendChild(b);
+  });
+
+  // 세그먼트
+  document.querySelectorAll('.seg').forEach(function(seg){
+    seg.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      seg.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var g = seg.getAttribute('data-group');
+      var v = b.getAttribute('data-v');
+      state[g] = (g==='household') ? v : v;
+      if(g==='housing'){
+        $('rentWrap').classList.toggle('hidden', v==='자가' || v==='부모님 집');
+      }
+      save();
+    });
+  });
+
+  function paint(){
+    // 입력값 되살리기
+    if(state.age){ $('age').value = state.age; }
+    if(state.income !== null && state.income !== undefined && state.income !== ''){ $('income').value = state.income; }
+    if(state.rent){ $('rent').value = state.rent; }
+    if(state.deposit){ $('deposit').value = state.deposit; }
+    ['housing','household','status','benefit'].forEach(function(g){
+      var v = state[g];
+      if(v === null || v === undefined) return;
+      var seg = document.querySelector('.seg[data-group="'+g+'"]');
+      if(!seg) return;
+      seg.querySelectorAll('button').forEach(function(b){
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === String(v)));
+      });
+    });
+    if(state.housing === '자가' || state.housing === '부모님 집'){
+      $('rentWrap').classList.add('hidden');
+    }
+  }
+
+  ['age','income','rent','deposit'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      var v = this.value === '' ? null : Number(this.value);
+      state[id] = v; save();
+    });
+  });
+
+  /* ─────────── 지원금 데이터 ─────────── */
+  // fit: 'high' (조건 대체로 맞음) / 'check' (확인 필요) / 'no' (해당 없음)
+  function ctx(){
+    var n = Math.min(Math.max(parseInt(state.household||1,10),1),6);
+    var med = medianOf(n);
+    var monthly = Number(state.income||0) * 10000;
+    return {
+      age: Number(state.age||0),
+      housing: state.housing,
+      rent: Number(state.rent||0),
+      deposit: Number(state.deposit||0),
+      monthly: monthly,
+      yearly: monthly*12,
+      med: med,
+      pct: monthly/med,
+      status: state.status,
+      benefit: state.benefit || 'none',
+      household: n
+    };
+  }
+
+  var PROGRAMS = [
+    {
+      id:'wolse', ico:'🏠', name:'청년월세 지원', org:'국토교통부 · 복지로',
+      amount:'월 최대 20만원 · 최대 24개월',
+      when:'2026년 접수는 5/29 마감 · 다음 모집은 보통 3월 (공고 확인)',
+      link:'https://www.bokjiro.go.kr', linkLabel:'복지로에서 공고 보기',
+      rule:function(c){
+        if(!c.age) return {fit:'check', why:'나이를 넣으면 바로 판정해 드려요.'};
+        if(c.age < 19 || c.age > 34) return {fit:'no', why:'만 19~34세만 신청할 수 있어요.'};
+        if(c.housing === '자가') return {fit:'no', why:'무주택자만 받을 수 있어요.'};
+        if(c.housing === '부모님 집') return {fit:'no', why:'부모님과 따로 사는 경우만 해당돼요.'};
+        if(c.housing === '전세') return {fit:'no', why:'월세(반전세 포함) 살고 있어야 해요.'};
+        if(!c.monthly) return {fit:'check', why:'소득이 0이면 오히려 잘 맞아요. 다만 원가구(부모) 소득도 함께 봐요.'};
+        if(c.pct <= 0.6) return {fit:'high', why:'청년가구 소득이 기준 중위 60% 안쪽이에요. 원가구(부모) 소득 100% 이하도 확인해요.'};
+        if(c.pct <= 0.85) return {fit:'check', why:'지금 소득이면 기준 중위 60%를 살짝 넘을 수 있어요. 지자체 자체 사업도 같이 보세요.'};
+        return {fit:'no', why:'청년월세는 기준 중위 60% 이하만 받을 수 있어요.'};
+      }
+    },
+    {
+      id:'dooyak', ico:'🪙', name:'청년도약계좌', org:'서민금융진흥원',
+      amount:'5년 만기 · 정부기여금 + 이자소득 비과세',
+      when:'은행 앱에서 상시 가입 (취급 기간 공고 확인)',
+      link:'https://www.kinfa.or.kr', linkLabel:'서민금융진흥원에서 보기',
+      rule:function(c){
+        if(!c.age) return {fit:'check', why:'나이를 넣으면 판정할 수 있어요.'};
+        if(c.age < 19 || c.age > 34) return {fit:'no', why:'만 19~34세가 가입 대상이에요.'};
+        if(c.yearly > 75000000) return {fit:'no', why:'개인소득 7,500만원을 넘으면 가입할 수 없어요.'};
+        if(c.pct <= 1.8) return {fit:'high', why:'나이·소득 조건이 맞아요. 가구소득 중위 180% 이하인지 함께 확인해요. 매달 넣는 돈으로 세액·기여금이 달라져요.'};
+        return {fit:'check', why:'가구소득이 중위 180%를 넘으면 가입이 어려워요. 가족 합산 소득을 확인해 보세요.'};
+      }
+    },
+    {
+      id:'naeil', ico:'🌱', name:'청년내일저축계좌', org:'보건복지부 · 복지로',
+      amount:'본인 월 10만 + 정부 10만 (차상위·수급자 30만) · 3년',
+      when:'보통 5~6월 모집 (해마다 공고 확인)',
+      link:'https://www.bokjiro.go.kr', linkLabel:'복지로에서 공고 보기',
+      rule:function(c){
+        if(!c.age) return {fit:'check', why:'나이를 넣으면 판정할 수 있어요.'};
+        var maxAge = (c.benefit === 'none') ? 34 : 39;
+        if(c.age < 19 || c.age > maxAge) return {fit:'no', why:(maxAge===34?'만 19~34세':'만 19~39세')+'가 대상이에요.'};
+        if(c.benefit !== 'none') return {fit:'high', why:'수급자·차상위는 매칭이 더 커요. 소득·재산 기준만 확인하면 돼요.'};
+        if(c.pct <= 1.0) return {fit:'high', why:'가구소득이 기준 중위 100% 이하로 보여요. 근로 중이어야 한다는 조건이 있어요.'};
+        return {fit:'no', why:'가구소득 기준 중위 100% 이하만 가입할 수 있어요.'};
+      }
+    },
+    {
+      id:'kukchwi', ico:'🧭', name:'국민취업지원제도', org:'고용노동부 · 고용24',
+      amount:'구직촉진수당 월 50만원 × 6개월 + 취업성공수당',
+      when:'상시 접수 (고용24 온라인)',
+      link:'https://www.work24.go.kr', linkLabel:'고용24에서 신청 안내',
+      rule:function(c){
+        if(c.status === '직장인') return {fit:'no', why:'지금 다니는 직장이 있으면 1유형은 어려워요.'};
+        if(c.status === '구직') return {fit:'high', why:'구직 중이면 1유형(구직촉진수당)을 먼저 확인해 보세요. 소득·재산 요건이 있어요.'};
+        if(c.status === '학생') return {fit:'check', why:'학생은 2유형(취업활동비용)으로 신청할 수 있어요.'};
+        if(c.status === '프리랜서') return {fit:'check', why:'소득이 적은 프리랜서는 1유형이 될 수 있어요. 최근 소득을 기준으로 판정해요.'};
+        return {fit:'check', why:'지금 상태를 넣으면 더 정확하게 알려 드려요.'};
+      }
+    },
+    {
+      id:'jeonse', ico:'🔑', name:'청년전용 버팀목 전세자금대출', org:'주택도시기금',
+      amount:'최대 2억원 · 저금리 (소득·보증금별 금리)',
+      when:'상시 (기금e든든 / 은행 창구)',
+      link:'https://www.nhuf.go.kr', linkLabel:'주택도시기금에서 보기',
+      rule:function(c){
+        if(c.housing === '전세' || c.housing === '반전세'){
+          if(!c.age) return {fit:'check', why:'나이를 넣으면 판정할 수 있어요.'};
+          if(c.age > 34) return {fit:'check', why:'만 34세를 넘으면 일반 버팀목(신혼·일반) 조건을 봐야 해요.'};
+          if(c.yearly > 50000000) return {fit:'check', why:'부부합산 연소득 5천만원 이하가 기준이에요. 초과하면 일반 상품을 확인해요.'};
+          return {fit:'high', why:'전세·반전세 살고 있으면 대상이에요. 보증금과 부채까지 함께 심사해요.'};
+        }
+        return {fit:'no', why:'전세·반전세로 살고 있을 때 받을 수 있어요.'};
+      }
+    },
+    {
+      id:'jugeo', ico:'🧾', name:'주거급여 (임차료)', org:'국토교통부 · 마이홈',
+      amount:'월 임차료 지원 (지역·가구원별 기준임대료)',
+      when:'상시 (주민센터·복지로 신청)',
+      link:'https://www.myhome.go.kr', linkLabel:'마이홈에서 확인',
+      rule:function(c){
+        if(c.benefit !== 'none') return {fit:'high', why:'수급자·차상위는 소득 기준을 대부분 통과해요. 임차료 증빙만 준비하면 돼요.'};
+        if(!c.monthly) return {fit:'check', why:'소득이 0이면 기준 중위 48% 안쪽일 가능성이 커요. 확인해 보세요.'};
+        if(c.pct <= 0.48) return {fit:'high', why:'소득이 기준 중위 48% 이하로 보여요. 임차(월세·전세) 거주면 신청할 수 있어요.'};
+        return {fit:'no', why:'기준 중위 48% 이하 가구가 대상이에요.'};
+      }
+    },
+    {
+      id:'maeum', ico:'💬', name:'청년 마음건강 지원 (심리상담)', org:'보건복지부 · 복지로',
+      amount:'전문 심리상담 바우처 (회당 지원)',
+      when:'지자체별 모집 (보통 상반기)',
+      link:'https://www.bokjiro.go.kr', linkLabel:'복지로에서 확인',
+      rule:function(c){
+        if(!c.age) return {fit:'check', why:'나이를 넣으면 판정할 수 있어요.'};
+        if(c.age < 19 || c.age > 34) return {fit:'no', why:'만 19~34세 청년이 대상이에요.'};
+        if(c.pct <= 1.0) return {fit:'high', why:'소득 기준 안쪽으로 보여요. 지자체별 모집 인원이 있어서 미리 신청해 두는 게 좋아요.'};
+        return {fit:'check', why:'소득이 기준을 넘으면 자부담으로 이용해야 해요.'};
+      }
+    },
+    {
+      id:'culture', ico:'🎫', name:'문화누리카드', org:'한국문화예술위원회',
+      amount:'연간 문화·여행·체육 이용권',
+      when:'보통 2월부터 연중 발급',
+      link:'https://www.munhwanuri.org', linkLabel:'문화누리카드에서 확인',
+      rule:function(c){
+        if(c.benefit !== 'none') return {fit:'high', why:'기초생활수급자·차상위는 발급 대상이에요. 주민센터나 앱에서 바로 신청돼요.'};
+        return {fit:'no', why:'기초생활수급자·차상위 가구만 받을 수 있어요.'};
+      }
+    },
+    {
+      id:'energy', ico:'❄️', name:'에너지바우처', org:'한국에너지공단',
+      amount:'여름·겨울 에너지 비용 지원',
+      when:'보통 5~6월 신청 (겨울 이용)',
+      link:'https://www.energyvoucher.go.kr', linkLabel:'에너지바우처에서 확인',
+      rule:function(c){
+        if(c.benefit !== 'none') return {fit:'high', why:'수급자·차상위는 대상이에요. 세대원 특성(노인·장애인·영유아 등)에 따라 금액이 달라져요.'};
+        return {fit:'no', why:'기초생활수급자·차상위 등 취약계층이 대상이에요.'};
+      }
+    }
+  ];
+
+  /* ─────────── 결과 렌더 ─────────── */
+  var lastResult = null;
+
+  function render(){
+    var c = ctx();
+    var rows = PROGRAMS.map(function(p){
+      var r = p.rule(c);
+      return {p:p, fit:r.fit, why:r.why};
+    });
+    var high = rows.filter(function(r){ return r.fit==='high'; });
+    var check = rows.filter(function(r){ return r.fit==='check'; });
+    var no = rows.filter(function(r){ return r.fit==='no'; });
+    lastResult = {high:high, check:check, no:no};
+
+    var sum = $('summary');
+    var n = high.length;
+    sum.innerHTML =
+      '<h3>' + (n>0 ? '내 조건에 맞는 지원금이 <b style="color:#339072">'+n+'개</b> 나왔어요' : '지금은 딱 맞는 지원금이 없어요') + '</h3>' +
+      '<p>' + (n>0
+        ? '<span class="big">'+n+'<small>개 후보</small></span> <span style="margin-left:8px">확인 필요한 것까지 <b>'+check.length+'개</b></span>'
+        : '확인만 하면 될 후보가 <b>'+check.length+'개</b> 있어요. 조건을 조금 바꿔 다시 넣어 보세요.') + '</p>' +
+      '<p style="margin-top:10px" class="cond">내 조건 · 만 '+c.age+'세 · '+(c.housing||'-')+' · 월 소득 '+won(Number(state.income||0))+'만원 · '+c.household+'인가구 · '+(c.status||'-')+'</p>' +
+      '<p style="margin-top:6px;font-size:12.5px">금액은 최대치예요. 실제 지원은 공고·심사에 따라 달라져요.</p>';
+
+    var list = $('fundList');
+    list.innerHTML = '';
+    (high.concat(check)).forEach(function(r){ list.appendChild(card(r)); });
+
+    if(no.length){
+      $('showNo').classList.remove('hidden');
+      $('showNo').textContent = '이번에는 해당 안 되는 ' + no.length + '개 보기';
+      $('showNo').onclick = function(){
+        var html = '<div class="card"><h2>이번엔 해당 안 돼요</h2><p class="lead">나중에 조건이 바뀌면 다시 넣어 보세요.</p><ul class="nores">' +
+          no.map(function(r){ return '<li><span>'+r.p.ico+'</span><span><b>'+r.p.name+'</b> — '+r.why+'</span></li>'; }).join('') +
+          '</ul></div>';
+        var box = document.getElementById('noBox');
+        if(!box){
+          box = document.createElement('div'); box.id='noBox';
+          list.parentNode.insertBefore(box, $('showNo').nextSibling);
+        }
+        box.innerHTML = html;
+        $('showNo').classList.add('hidden');
+      };
+    } else {
+      $('showNo').classList.add('hidden');
+    }
+
+    $('formCard').classList.add('hidden');
+    $('result').classList.remove('hidden');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function card(r){
+    var p = r.p;
+    var el = document.createElement('div');
+    el.className = 'fund ' + (r.fit==='check' ? 'check' : '');
+    var ticks = getTicks();
+    el.innerHTML =
+      '<div class="head">' +
+        '<span class="ico">'+p.ico+'</span>' +
+        '<div><p class="name">'+p.name+'</p><p class="org">'+p.org+'</p></div>' +
+        '<span class="badge '+r.fit+'">'+(r.fit==='high'?'조건 대체로 맞음':'확인 필요')+'</span>' +
+      '</div>' +
+      '<ul>' +
+        '<li><span>혜택</span><span>'+p.amount+'</span></li>' +
+        '<li><span>시기</span><span>'+p.when+'</span></li>' +
+      '</ul>' +
+      '<p class="why">'+r.why+'</p>' +
+      '<div class="acts">' +
+        '<a href="'+p.link+'" target="_blank" rel="noopener noreferrer">'+p.linkLabel+' ↗</a>' +
+        '<label class="tick"><input type="checkbox" '+(ticks[p.id]?'checked':'')+'> 신청함</label>' +
+      '</div>';
+    el.querySelector('.tick input').addEventListener('change', function(){
+      setTick(p.id, this.checked);
+      if(this.checked) toast(p.name + ' 체크 완료');
+    });
+    return el;
+  }
+
+  $('go').onclick = function(){
+    if(!$('age').value){ toast('만 나이를 먼저 넣어 주세요'); $('age').focus(); return; }
+    if(!state.housing){ toast('사는 집 형태를 골라 주세요'); return; }
+    if(!state.status){ toast('지금 하는 일을 골라 주세요'); return; }
+    state.age = Number($('age').value);
+    state.income = $('income').value === '' ? 0 : Number($('income').value);
+    state.rent = $('rent').value === '' ? 0 : Number($('rent').value);
+    state.deposit = $('deposit').value === '' ? 0 : Number($('deposit').value);
+    save();
+    render();
+  };
+
+  $('again').onclick = function(){
+    $('result').classList.add('hidden');
+    $('formCard').classList.remove('hidden');
+    var box = document.getElementById('noBox'); if(box) box.remove();
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+
+  $('copyRes').onclick = function(){
+    if(!lastResult) return;
+    var c = ctx();
+    var lines = ['내 조건으로 찾은 지원금 후보 (단단콩 자취 지원금 체크기)',
+      '· 만 '+c.age+'세 / '+(c.housing||'-')+' / 월 소득 '+(state.income||0)+'만원 / '+c.household+'인가구',''];
+    lastResult.high.forEach(function(r){ lines.push('[조건 대체로 맞음] '+r.p.name+' — '+r.p.amount); });
+    lastResult.check.forEach(function(r){ lines.push('[확인 필요] '+r.p.name+' — '+r.why); });
+    lines.push('', 'https://dandankong95.github.io/dandan-support/');
+    copy(lines.join('\n'));
+  };
+
+  function copy(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('복사했어요. 붙여넣기 해 보세요'); },
+        function(){ toast('복사가 안 됐어요. 길게 눌러 복사해 주세요'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('복사했어요'); }catch(e){ toast('복사가 안 됐어요'); }
+      ta.remove();
+    }
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  }
+
+  /* ─────────── 탭 ─────────── */
+  function showTab(which){
+    var isFund = which === 'fund';
+    $('tab-fund').setAttribute('aria-selected', String(isFund));
+    $('tab-calc').setAttribute('aria-selected', String(!isFund));
+    $('panel-fund').classList.toggle('hidden', !isFund);
+    $('panel-calc').classList.toggle('hidden', isFund);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  $('tab-fund').onclick = function(){ showTab('fund'); };
+  $('tab-calc').onclick = function(){ showTab('calc'); };
+
+  /* ─────────── 계산기 ─────────── */
+  function num(id){ var v = $(id).value; return v === '' ? NaN : Number(v); }
+
+  function unitLabel(u){ return (u==='g'||u==='ml') ? '100'+u : '1'+u; }
+
+  function calcUnit(){
+    var ap=num('aPrice'), as=num('aSize'), au=$('aUnit').value;
+    var bp=num('bPrice'), bs=num('bSize'), bu=$('bUnit').value;
+    var box = $('unitResult');
+    var an = $('aName').value.trim() || '상품 A';
+    var bn = $('bName').value.trim() || '상품 B';
+    if(!(ap>0 && as>0 && bp>0 && bs>0)){
+      box.innerHTML = '<div class="line"><span>A 100단위당</span><b>-</b></div>'+
+                      '<div class="line"><span>B 100단위당</span><b>-</b></div>'+
+                      '<div class="verdict">가격과 용량을 넣으면 더 싼 쪽을 알려 드려요.</div>';
+      return;
+    }
+    var same = (au===bu);
+    var aUnit = ap/as*100, bUnit = bp/bs*100; // 100단위
+    var aEach = ap/as, bEach = bp/bs;         // 1단위
+    var cheaper = aUnit < bUnit ? 'A' : (bUnit < aUnit ? 'B' : 'same');
+    var diff = Math.abs(aUnit-bUnit)/Math.max(aUnit,bUnit)*100;
+    var html = '';
+    if(same){
+      html += '<div class="line"><span>'+an+' ('+unitLabel(au)+')</span><b>'+won(aUnit)+'원</b></div>';
+      html += '<div class="line"><span>'+bn+' ('+unitLabel(bu)+')</span><b>'+won(bUnit)+'원</b></div>';
+      html += '<div class="verdict">' + (cheaper==='same'
+        ? '두 상품 단가가 똑같아요. 배송비·개수 보고 고르면 돼요.'
+        : '<b>'+(cheaper==='A'?an:bn)+'</b>이(가) 단가 기준 <b>'+diff.toFixed(0)+'%</b> 더 싸요. 같은 1,000'+au+'를 살 때 '+won(Math.abs(ap/as-bp/bs)*1000)+'원 차이가 나요.')+'</div>';
+    } else {
+      html += '<div class="line"><span>'+an+' (1'+au+'당)</span><b>'+won(aEach)+'원</b></div>';
+      html += '<div class="line"><span>'+bn+' (1'+bu+'당)</span><b>'+won(bEach)+'원</b></div>';
+      html += '<div class="verdict warn">단위가 달라서( '+au+' / '+bu+' ) 바로 비교할 수 없어요. 같은 단위로 바꿔 넣어 주세요.</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function calcLeak(){
+    var v = [num('sSub'), num('sDeliver'), num('sCafe'), num('sEtc')].map(function(x){ return isNaN(x)?0:x; });
+    var m = v.reduce(function(a,b){ return a+b; }, 0);
+    var box = $('leakResult');
+    if(m<=0){
+      box.innerHTML = '<div class="line"><span>한 달</span><b>-</b></div>'+
+                      '<div class="line total"><span>1년이면</span><b>-</b></div>'+
+                      '<div class="verdict">네 칸을 채우면 1년에 새는 돈이 나와요.</div>';
+      return;
+    }
+    var year = m*12;
+    var save10 = year*0.1;
+    box.innerHTML =
+      '<div class="line"><span>한 달</span><b>'+won(m)+'원</b></div>' +
+      '<div class="line total"><span>1년이면</span><b>'+won(year)+'원</b></div>' +
+      '<div class="verdict">한 달에 '+won(m)+'원이 조용히 나가고 있어요. <b>10%만 줄여도 1년에 '+won(save10)+'원</b>이 남아요. 구독 하나만 정리해도 체감이 커요.</div>';
+  }
+
+  function calcHoney(){
+    var p=num('hPrice'), u=num('hUse'), mo=num('hMonth');
+    var box = $('honeyResult');
+    if(!(p>0 && u>0 && mo>0)){
+      box.innerHTML = '<div class="line"><span>한 번 쓸 때</span><b>-</b></div>'+
+                      '<div class="line"><span>커피 한 잔이면</span><b>-</b></div>'+
+                      '<div class="verdict">세 칸을 채우면 1회 사용 비용이 나와요.</div>';
+      return;
+    }
+    var totalUses = u * 4.345 * mo;
+    var per = p/totalUses;
+    var verdict;
+    if(per <= 500) verdict = '한 번에 '+won(per)+'원이면 아주 잘 쓰는 편이에요. 고민될 때 사도 좋아요.';
+    else if(per <= 2000) verdict = '한 번에 '+won(per)+'원 정도. 일주일에 '+u+'번은 꼭 쓸 때만 사는 게 좋아요.';
+    else verdict = '한 번에 '+won(per)+'원이면 안 쓰면 아까운 가격이에요. 대여나 중고도 한 번 보고 결정해요.';
+    box.innerHTML =
+      '<div class="line"><span>한 번 쓸 때</span><b>'+won(per)+'원</b></div>' +
+      '<div class="line"><span>커피 한 잔(4,500원)이면</span><b>'+(per>0?Math.floor(4500/per):0)+'번 사용</b></div>' +
+      '<div class="verdict">'+verdict+'</div>';
+  }
+
+  ['aPrice','aSize','aUnit'].forEach(function(id){ $(id).addEventListener('input', calcUnit); $(id).addEventListener('change', calcUnit); });
+  ['bPrice','bSize','bUnit'].forEach(function(id){ $(id).addEventListener('input', calcUnit); $(id).addEventListener('change', calcUnit); });
+  ['sSub','sDeliver','sCafe','sEtc'].forEach(function(id){ $(id).addEventListener('input', calcLeak); });
+  ['hPrice','hUse','hMonth'].forEach(function(id){ $(id).addEventListener('input', calcHoney); });
+
+  /* ─────────── 시작 ─────────── */
+  load();
+  paint();
+  calcUnit(); calcLeak(); calcHoney();
+
+  // 이미 조건이 다 있으면 결과부터 보여 주기
+  if(state.age && state.housing && state.status){
+    render();
+  }
+})();
+</script>
+</body>
+</html>

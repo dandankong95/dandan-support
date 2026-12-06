@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dandankong95.github.io/dandan-support/sitemap.xml
